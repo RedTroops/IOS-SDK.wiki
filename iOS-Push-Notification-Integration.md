@@ -7,13 +7,11 @@ First of all login into your developers account – https://developer.apple.com/
 
 ![](http://docs.redtroops.com/assets/screenshots/push/s1.png)
 
-enter image description here
 
 you will be redirected to following screen, Click on “Certificates”.
 
 ![](http://docs.redtroops.com/assets/screenshots/push/s2.png)
 
-enter image description here
 
 
 ####Step 1:
