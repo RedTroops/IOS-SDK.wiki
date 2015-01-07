@@ -97,6 +97,46 @@ and add the following line of code
  [[RTSessionManager defaultManager] endTheSession];
 ```
 
+---------------
+
+####Calling native function from Cocos2d-x
+
+To call a function from Cocos2d-x
+
+1. Create a new class (name it ObjCCalls) 
+
+In ObjCCalls.h write the following code
+
+```c++
+class ObjCCalls{
+public:
+static void objectiveC_call();
+};
+```
+
+In ObjCCalls.cpp write the following code
+```c++
+void ObjCCalls::objectiveC_call()
+{
+    NSLog(@"Enter here RedTroops ads method listed below");
+}
+
+```
+
+2.Add the following line of code anywhere in your Cocos2d-x project  to call the previous function
+
+```c++
+#include"ObjCCalls.h"
+```
+
+```c++
+void HelloWorld::obCCalling()
+{
+   //calling objective-c code
+   ObjCCalls::objectiveC_call();
+}
+```
+
 
 ---------------
 
@@ -124,7 +164,7 @@ and add the following line of code
 
 ```objective-c
     RTAdView *adView = [[RTAdView alloc] initWithSize:RTAdBannerTop];
-    adView.frame = CGRectMake(0,0,320,75);
+    [adView prepareAd];
     [[[UIApplication sharedApplication]keyWindow]addSubview:adView];
     [[[UIApplication sharedApplication]keyWindow]bringSubviewToFront:adView];
     [adView loadRequest:[RTAdRequest request]];
@@ -143,7 +183,7 @@ and add the following line of code
 
 ```objective-c
     RTAdView *adView = [[RTAdView alloc] initWithSize:RTAdBannerBottom];
-    adView.frame = CGRectMake(0,0,320,75);
+    [adView prepareAd];
     [[[UIApplication sharedApplication]keyWindow]addSubview:adView];
     [[[UIApplication sharedApplication]keyWindow]bringSubviewToFront:adView];
     [adView loadRequest:[RTAdRequest request]];
@@ -167,7 +207,8 @@ and add the following line of code
     CGRect screenRect = [[UIScreen mainScreen] bounds];
     CGFloat screenWidth = screenRect.size.width;
     CGFloat screenHeight = screenRect.size.height;
-    adView.frame = CGRectMake(0,0,screenWidth,screenHeight);    
+    adView.frame = CGRectMake(0,0,screenWidth,screenHeight); 
+    [adView prepareAd];   
     [[[UIApplication sharedApplication]keyWindow]addSubview:adView];
     [[[UIApplication sharedApplication]keyWindow]bringSubviewToFront:adView];
     [adView loadRequest:[RTAdRequest request]];
@@ -198,6 +239,7 @@ and add the following line of code
 ```objective-c
     RTAdView *adView = [[RTAdView alloc]initWithSize:RTAdNative1to1];
     adView.frame = CGRectMake(100,400,300,300);
+    [adView prepareAd];
     [[[UIApplication sharedApplication]keyWindow]addSubview:adView];
     [[[UIApplication sharedApplication]keyWindow]bringSubviewToFront:adView];
     [adView loadRequest:[RTAdRequest request]];
@@ -219,6 +261,7 @@ and add the following line of code
 ```objective-c
     RTAdView *adView = [[RTAdView alloc]initWithSize:RTAdNative6to1];
     adView.frame = CGRectMake(100,400,300,50);
+    [adView prepareAd];
     [[[UIApplication sharedApplication]keyWindow]addSubview:adView];
     [[[UIApplication sharedApplication]keyWindow]bringSubviewToFront:adView];
     [adView loadRequest:[RTAdRequest request]];
@@ -241,6 +284,7 @@ and add the following line of code
 ```objective-c
     RTAdView *adView = [[RTAdView alloc]initWithSize:RTAdNative1to6];
     adView.frame = CGRectMake(100,400,50,300);
+    [adView prepareAd];
     [[[UIApplication sharedApplication]keyWindow]addSubview:adView];
     [[[UIApplication sharedApplication]keyWindow]bringSubviewToFront:adView];
     [adView loadRequest:[RTAdRequest request]];
