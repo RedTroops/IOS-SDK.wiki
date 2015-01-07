@@ -98,6 +98,57 @@ and add the following line of code
 
 
 ---------------
+####Calling native function from Unity
+
+To call a function from Unity
+
+1.Add this code anywhere in Unity where you would like to call a function in xCode.
+
+```unity
+ using UnityEngine;
+ using System.Collections;
+ 
+     public class NativeMethod : MonoBehaviour {
+     
+         [System.Runtime.InteropServices.DllImport("__Internal")]
+         extern static public void RedTroopsShowAdFunction();
+         private int temp;
+   
+         void OnGUI()
+         {
+             if(GUI.Button(new Rect(10*(Screen.width)/100,10*(Screen.height)/100,25*(Screen.width)/100,20*(Screen.height)/100),"CallNativeFunction"))
+             {
+                 PlayerPrefs.SetInt("Save",0);
+                 temp = RedTroopsShowAdFunction();
+             }
+         }
+     }
+```
+
+2.Now in xCode create a new class (name it AppController) without .xib file.
+and add the following code in AppController.h
+
+```c++
+#ifdef __cplusplus
+ extern "C" {
+ #endif
+         
+     void RedTroopsShowAdFunction();    
+ #ifdef __cplusplus
+ }
+ #endif
+```
+
+add the following code in AppController.mm
+
+```c++
+void RedTroopsShowAdFunction()
+     {
+      //Implement here the ads method listed down.        
+     }
+```
+
+---------------
 
 
 ######RedTroops offer 3 types of ads:
