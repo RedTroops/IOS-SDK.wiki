@@ -191,7 +191,15 @@ void HelloWorld::obCCalling()
 ```
 
 
-######Note: Banner’s size and position are fixed, changing any will result in removing them from the view.
+######Important notes:
+Note 1: Banner’s size and position are fixed, changing any will result in removing them from the view.
+
+Note 2: Hidding the adView will result in deleting it. Instead use the following method.
+
+```objective-c
+ [self.adView removeTheAd];
+```
+
 ---------------
 
 ###2. Interstitial 
@@ -294,15 +302,21 @@ void HelloWorld::obCCalling()
 
 ######Third line of code means that the ad will be on position (x=100,y=400) with size (width=50, height=300).
 
-######Note: 
+######Important Notes: 
 
-######Native ads can be placed anywhere on the screen.
-######Sizes are limited to:
+Note 1.Native ads can be placed anywhere INSIDE the screen. Placing the ad outside the boarder of the screen will result in deleteing the ad. (This also apply after device orientation)
+
+Note 2.Sizes are limited to:
 
 ######1:1 —> Minimum 50x50 and Maximum 300x300
 ######6:1 —> Minimum 300x50 and Maximum 3750x625
 ######1:6 —> Minimum 50x300 and Maximum 625x3750
 
+Note 3: Hidding the adView will result in deleting it. Instead use the following method
+
+```objective-c
+ [self.adView removeTheAd];
+```
 ---------------
 
 ###Push Notifications
