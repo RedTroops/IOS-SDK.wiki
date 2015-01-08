@@ -108,18 +108,17 @@ To call a function from Unity
  using UnityEngine;
  using System.Collections;
  
-     public class NativeMethod : MonoBehaviour {
+     public class RedTroopsMethod : MonoBehaviour {
      
          [System.Runtime.InteropServices.DllImport("__Internal")]
          extern static public void RedTroopsShowAdFunction();
-         private int temp;
    
          void OnGUI()
          {
-             if(GUI.Button(new Rect(10*(Screen.width)/100,10*(Screen.height)/100,25*(Screen.width)/100,20*(Screen.height)/100),"CallNativeFunction"))
+              //checking with a button to call the function
+             if(GUI.Button(new Rect(10*(Screen.width)/100,10*(Screen.height)/100,25*(Screen.width)/100,20*(Screen.height)/100),"CallRedTroopsFunction"))
              {
-                 PlayerPrefs.SetInt("Save",0);
-                 temp = RedTroopsShowAdFunction();
+                 RedTroopsShowAdFunction();
              }
          }
      }
@@ -144,7 +143,7 @@ add the following code in AppController.mm
 ```c++
 void RedTroopsShowAdFunction()
      {
-      //Implement here the ads method listed down.        
+      //Implement here the ads method listed below.        
      }
 ```
 
