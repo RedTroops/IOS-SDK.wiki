@@ -161,23 +161,78 @@ void RedTroopsShowAdFunction()
 
 ###1. Banner
 
+
+######Before adding a banner:
+In AppController.mm , add these 2 properties
+
+```objective-c
+float heightOfScreen;
+float widthOfScreen;
+```
+
+add the following method (this method will give the current screen width and height using any iOS)
+```objective-c
+void getScreenSize ()
+{
+    
+    NSString *osVersion = [[UIDevice currentDevice] systemVersion];
+    float osVERSION = [osVersion floatValue];
+    
+    CGRect screenRect = [[UIScreen mainScreen] bounds];
+    CGFloat screenWidth = screenRect.size.width;
+    CGFloat screenHeight = screenRect.size.height;
+    
+    if (osVERSION >= 8)
+    {
+        heightOfScreen = screenHeight;
+        widthOfScreen = screenWidth;
+        
+    }
+    
+    else
+    {
+        UIDeviceOrientation orientation = [[UIDevice currentDevice] orientation];
+        
+        
+        if (orientation == 4 || orientation == 3)
+        {
+            heightOfScreen = screenWidth;
+            widthOfScreen = screenHeight;
+        }
+        else if (orientation == 1 || orientation == 2)
+        {
+            heightOfScreen = screenHeight;
+            widthOfScreen = screenWidth;
+        }
+    }
+    
+}
+```
+
+
 #####A. Top Screen Banner
 
-1. Import the following file to your view controller
+1. Import the following file to AppController.mm
 
 ```objective-c
 #import “RTAdView.h"
 ```
 
-2. Add the following line to your view controller
+In AppController.mm , add this property
 
 ```objective-c
-    RTAdView *adView = [[RTAdView alloc] initWithSize:RTAdBannerTop];
-    [adView prepareAd];
-    [[[UIApplication sharedApplication]keyWindow]addSubview:adView];
-    [[[UIApplication sharedApplication]keyWindow]bringSubviewToFront:adView];
-    [adView loadRequest:[RTAdRequest request]];
+RTAdView *topBanner;
+```
 
+2. Add the following line to AppController.mm
+
+```objective-c
+    topBanner = [[RTAdView alloc] initWithSize:RTAdBannerTop];
+    topBanner.frame = CGRectMake((widthOfScreen-320)/2,0,320,75);
+    [[[UIApplication sharedApplication]keyWindow]addSubview:topBanner];
+    [[[UIApplication sharedApplication]keyWindow]bringSubviewToFront:topBanner];
+    [topBanner prepareAd];
+    [topBanner loadRequest:[RTAdRequest request]];
 ```
 
 #####B. Bottom Screen Banner
@@ -188,14 +243,21 @@ void RedTroopsShowAdFunction()
  #import "RTAdView.h"
 ``` 
  
+In AppController.mm , add this property
+
+```objective-c
+RTAdView *bottomBanner;
+```
+
 2. Add the following line to your view controller
 
 ```objective-c
-    RTAdView *adView = [[RTAdView alloc] initWithSize:RTAdBannerBottom];
-    [adView prepareAd];
-    [[[UIApplication sharedApplication]keyWindow]addSubview:adView];
-    [[[UIApplication sharedApplication]keyWindow]bringSubviewToFront:adView];
-    [adView loadRequest:[RTAdRequest request]];
+    bottomBanner = [[RTAdView alloc] initWithSize:RTAdBannerBottom];
+    bottomBanner.frame = CGRectMake((widthOfScreen-320)/2,heightOfScreen-75,320,75);
+    [[[UIApplication sharedApplication]keyWindow]addSubview: bottomBanner];
+    [[[UIApplication sharedApplication]keyWindow]bringSubviewToFront: bottomBanner];
+    [bottomBanner prepareAd];
+    [bottomBanner loadRequest:[RTAdRequest request]];
 ```
 
 
@@ -217,16 +279,20 @@ Note 2: Hidding the adView will result in deleting it. Instead use the following
     #import "RTAdView.h"
 ```
 
+In AppController.mm , add this property
+
+```objective-c
+RTAdView *ad;
+```
+
 2) Add the following line to your view controller
 ```objective-c
-    RTAdView *adView = [[RTAdView alloc] initWithSize:RTAdPopUp];
-    CGRect screenRect = [[UIScreen mainScreen] bounds];
-    CGFloat screenWidth = screenRect.size.width;
-    CGFloat screenHeight = screenRect.size.height;
-    adView.frame = CGRectMake(0,0,screenWidth,screenHeight);    
-    [[[UIApplication sharedApplication]keyWindow]addSubview:adView];
-    [[[UIApplication sharedApplication]keyWindow]bringSubviewToFront:adView];
-    [adView loadRequest:[RTAdRequest request]];
+    ad = [[RTAdView alloc] initWithSize:RTAdPopUp];
+    ad.frame = CGRectMake(0,0,widthOfScreen,heightOfScreen);
+    [[[UIApplication sharedApplication]keyWindow]addSubview:ad];
+    [[[UIApplication sharedApplication]keyWindow]bringSubviewToFront:ad];
+    [ad prepareAd];
+    [ad loadRequest:[RTAdRequest request]];
 ```
 
 ---------------
@@ -248,15 +314,21 @@ Note 2: Hidding the adView will result in deleting it. Instead use the following
 	#import "RTAdView.h"
 ```	
 
+In AppController.mm , add this property
+
+```objective-c
+      RTAdView *native;
+```
+
 2. Add the following line to your view controller
 
 ```objective-c
-    RTAdView *adView = [[RTAdView alloc]initWithSize:RTAdNative1to1];
-    adView.frame = CGRectMake(100,400,300,300);
-    [adView prepareAd];
-    [[[UIApplication sharedApplication]keyWindow]addSubview:adView];
-    [[[UIApplication sharedApplication]keyWindow]bringSubviewToFront:adView];
-    [adView loadRequest:[RTAdRequest request]];
+    native = [[RTAdView alloc] initWithSize:RTAdNative1to1];
+    native.frame = CGRectMake(100,400,300,300);
+    [[[UIApplication sharedApplication]keyWindow]addSubview:native];
+    [[[UIApplication sharedApplication]keyWindow]bringSubviewToFront:native];
+    [native prepareAd];
+    [native loadRequest:[RTAdRequest request]];
 ```
 
 ######Second line of code means that the ad will be on position (x=100,y=400) with size (width=300, height=300). 
@@ -269,16 +341,21 @@ Note 2: Hidding the adView will result in deleting it. Instead use the following
 	#import "RTAdView.h"
 ```			
 			
+In AppController.mm , add this property
+
+```objective-c
+RTAdView *native;
+```
 
 2. Add the following line to your view controller
 
 ```objective-c
-    RTAdView *adView = [[RTAdView alloc]initWithSize:RTAdNative6to1];
-    adView.frame = CGRectMake(100,400,300,50);
-    [adView prepareAd];
-    [[[UIApplication sharedApplication]keyWindow]addSubview:adView];
-    [[[UIApplication sharedApplication]keyWindow]bringSubviewToFront:adView];
-    [adView loadRequest:[RTAdRequest request]];
+    native = [[RTAdView alloc] initWithSize:RTAdNative6to1];
+    native.frame = CGRectMake(100,400,300,50);
+    [[[UIApplication sharedApplication]keyWindow]addSubview:native];
+    [[[UIApplication sharedApplication]keyWindow]bringSubviewToFront:native];
+    [native prepareAd];
+    [native loadRequest:[RTAdRequest request]];
 ```
 
 ######Second line of code means that the ad will be on position (x=100,y=400) with size (width=300, height=50).
@@ -293,16 +370,21 @@ Note 2: Hidding the adView will result in deleting it. Instead use the following
 	#import "RTAdView.h"
 ```	
 
+In AppController.mm , add this property
+
+```objective-c
+RTAdView *native;
+```
+
 2. Add the following lines to your view controller
 
 ```objective-c
-    RTAdView *adView = [[RTAdView alloc]initWithSize:RTAdNative1to6];
-    adView.frame = CGRectMake(100,400,50,300);
-    [adView prepareAd];
-    [[[UIApplication sharedApplication]keyWindow]addSubview:adView];
-    [[[UIApplication sharedApplication]keyWindow]bringSubviewToFront:adView];
-    [adView loadRequest:[RTAdRequest request]];
-
+    native = [[RTAdView alloc] initWithSize:RTAdNative1to6];
+    native.frame = CGRectMake(100,400,50,300);
+    [[[UIApplication sharedApplication]keyWindow]addSubview:native];
+    [[[UIApplication sharedApplication]keyWindow]bringSubviewToFront:native];
+    [native prepareAd];
+    [native loadRequest:[RTAdRequest request]];
 ```
 
 
