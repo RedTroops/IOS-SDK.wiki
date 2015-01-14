@@ -217,6 +217,7 @@ RTAdView *topBanner;
 2. Add the following line to your view controller
 
 ```objective-c
+    getScreenSize();
     topBanner = [[RTAdView alloc] initWithSize:RTAdBannerTop];
     topBanner.frame = CGRectMake((widthOfScreen-320)/2,0,320,75);
     [[[UIApplication sharedApplication]keyWindow]addSubview:topBanner];
@@ -242,6 +243,7 @@ RTAdView *bottomBanner;
 2. Add the following line to your view controller
 
 ```objective-c
+    getScreenSize();
     bottomBanner = [[RTAdView alloc] initWithSize:RTAdBannerTop];
     bottomBanner.frame = CGRectMake((widthOfScreen-320)/2,heightOfScreen-75,320,75);
     [[[UIApplication sharedApplication]keyWindow]addSubview: bottomBanner];
@@ -443,6 +445,13 @@ Note 3: Hidding the adView will result in deleting it. Instead use the following
 ```objective-c
  [native removeTheAd];
 ```
+---------------
+Use following method to remove the ad
+
+```objective-c
+ [myAd removeTheAd];
+```
+
 ---------------
 
 ###Push Notifications
