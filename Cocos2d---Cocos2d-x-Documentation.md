@@ -181,18 +181,16 @@ void getScreenSize ()
     
     else
     {
-        UIDeviceOrientation orientation = [[UIDevice currentDevice] orientation];
-        
-        
-        if (orientation == 4 || orientation == 3)
+        UIInterfaceOrientation statusBarOrientation =[UIApplication sharedApplication].statusBarOrientation;
+        if (statusBarOrientation==4||statusBarOrientation==3)
         {
-            heightOfScreen = screenWidth;
-            widthOfScreen = screenHeight;
+            _heightOfScreen = screenWidth;
+            _widthOfScreen = screenHeight;
         }
-        else if (orientation == 1 || orientation == 2)
+        else if (statusBarOrientation==1||statusBarOrientation==2)
         {
-            heightOfScreen = screenHeight;
-            widthOfScreen = screenWidth;
+            _heightOfScreen = screenHeight;
+            _widthOfScreen = screenWidth;
         }
     }
     
@@ -295,18 +293,16 @@ void getScreenSize ()
     
     else
     {
-        UIDeviceOrientation orientation = [[UIDevice currentDevice] orientation];
-        
-        
-        if (orientation == 4 || orientation == 3)
+       UIInterfaceOrientation statusBarOrientation =[UIApplication sharedApplication].statusBarOrientation;
+        if (statusBarOrientation==4||statusBarOrientation==3)
         {
-            heightOfScreen = screenWidth;
-            widthOfScreen = screenHeight;
+            _heightOfScreen = screenWidth;
+            _widthOfScreen = screenHeight;
         }
-        else if (orientation == 1 || orientation == 2)
+        else if (statusBarOrientation==1||statusBarOrientation==2)
         {
-            heightOfScreen = screenHeight;
-            widthOfScreen = screenWidth;
+            _heightOfScreen = screenHeight;
+            _widthOfScreen = screenWidth;
         }
     }
     
