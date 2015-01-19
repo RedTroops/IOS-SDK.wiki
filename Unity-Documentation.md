@@ -159,10 +159,10 @@ void RedTroopsShowAdFunction()
 ######3. Native
 
 
-###1. Banner
 
 
-######Before adding a banner:
+
+######Before adding a banner or interstitial:
 In AppController.mm , add these 2 properties
 
 ```objective-c
@@ -206,6 +206,8 @@ void getScreenSize ()
     
 }
 ```
+
+###1. Banner 
 
 
 #####A. Top Screen Banner
