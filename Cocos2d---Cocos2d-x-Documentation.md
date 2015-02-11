@@ -216,10 +216,20 @@ RTAdView *topBanner;
 
 ```objective-c
     getScreenSize();
+
+    float widthOfAd;
+    if ( UI_USER_INTERFACE_IDIOM() == UIUserInterfaceIdiomPad )
+    {widthOfAd = widthOfScreen*0.5;}
+    else
+    {widthOfAd = 320;}
+    float heightOfAd = widthOfAd*(75.0/320);
+    float xOfAd = (widthOfScreen-widthOfAd)/2;
+    float yOfAd = heightOfScreen-heightOfAd;
+
     topBanner = [[RTAdView alloc] initWithSize:RTAdBannerTop];
-    topBanner.frame = CGRectMake((widthOfScreen-320)/2,0,320,75);
-    [[[UIApplication sharedApplication]keyWindow]addSubview:topBanner];
-    [[[UIApplication sharedApplication]keyWindow]bringSubviewToFront:topBanner];
+    topBanner.frame = CGRectMake(xOfAd,0,widthOfAd,heightOfAd);
+    [[[[[UIApplication sharedApplication]keyWindow]subviews]objectAtIndex:0]addSubview:topBanner];
+    [[[[[UIApplication sharedApplication]keyWindow]subviews]objectAtIndex:0]bringSubviewToFront: topBanner];
     [topBanner prepareAd];
     [topBanner loadRequest:[RTAdRequest request]];
 ```
@@ -242,10 +252,20 @@ RTAdView *bottomBanner;
 
 ```objective-c
     getScreenSize();
+
+    float widthOfAd;
+    if ( UI_USER_INTERFACE_IDIOM() == UIUserInterfaceIdiomPad )
+    {widthOfAd = widthOfScreen*0.5;}
+    else
+    {widthOfAd = 320;}
+    float heightOfAd = widthOfAd*(75.0/320);
+    float xOfAd = (widthOfScreen-widthOfAd)/2;
+    float yOfAd = heightOfScreen-heightOfAd;
+
     bottomBanner = [[RTAdView alloc] initWithSize:RTAdBannerTop];
-    bottomBanner.frame = CGRectMake((widthOfScreen-320)/2,heightOfScreen-75,320,75);
-    [[[UIApplication sharedApplication]keyWindow]addSubview: bottomBanner];
-    [[[UIApplication sharedApplication]keyWindow]bringSubviewToFront:bottomBanner];
+    bottomBanner.frame = CGRectMake(xOfAd,yOfAd,widthOfAd,heightOfAd);
+    [[[[[UIApplication sharedApplication]keyWindow]subviews]objectAtIndex:0]addSubview:bottomBanner];
+    [[[[[UIApplication sharedApplication]keyWindow]subviews]objectAtIndex:0]bringSubviewToFront: bottomBanner];
     [bottomBanner prepareAd];
     [bottomBanner loadRequest:[RTAdRequest request]];
 ```
@@ -324,8 +344,8 @@ RTAdView *ad;
 ```objective-c
     ad= [[RTAdView alloc] initWithSize:RTAdPopUp];
     ad.frame = CGRectMake(0,0,widthOfScreen,heightOfScreen);
-    [[[UIApplication sharedApplication]keyWindow]addSubview:ad];
-    [[[UIApplication sharedApplication]keyWindow]bringSubviewToFront:ad];
+    [[[[[UIApplication sharedApplication]keyWindow]subviews]objectAtIndex:0]addSubview:ad];
+    [[[[[UIApplication sharedApplication]keyWindow]subviews]objectAtIndex:0]bringSubviewToFront:ad];
     [ad prepareAd];
     [ad loadRequest:[RTAdRequest request]];
 ```
@@ -525,9 +545,9 @@ and add the following line of code
 
 *Remember: After creating you application on redtroop.com there 2 options (Development and Production).
 
-Development is when your app is still under development and not on the AppStore yet. The certificates on Apple Dev Center are still the development ones.
+Development is when the app is still under development and not on the AppStore yet. The certificates on Apple Dev Center are still the development ones.
 
-Production is when your application in on the AppStore. The certificates on Apple Dev Center must be the production ones.
+Production is when the application in on the AppStore. The certificates on Apple Dev Center must be the production ones.
 
 ------------
 
