@@ -30,7 +30,7 @@ Follow the steps below to get your RedTroops SDK 2.0 running:
 
 2) Drag & Drop downloaded files (RedTroops.a + include) to your project.
 
-3) Add following framework:
+3) Add following frameworks:
 
 <ul>
 <li>SystemConfiguration.framework</li>
@@ -150,13 +150,15 @@ void RedTroopsShowAdFunction()
 ---------------
 
 
-######RedTroops offer 3 types of ads:
+####RedTroops offer 3 types of ads:
 
-######1. Banner 
+#####1. Banner  (  Top Screen Banner   - Bottom Screen Banner)
 
-######2. Interstitial
+#####2. Interstitial
 
-######3. Native
+#####3. Native (  1:1  - 6:1  - 1:6 )
+
+
 
 
 
@@ -212,7 +214,7 @@ void getScreenSize ()
 
 #####A. Top Screen Banner
 
-1. Import the following file to AppController.mm
+1) Import the following file to AppController.mm
 
 ```objective-c
 #import “RTAdView.h"
@@ -224,7 +226,7 @@ In AppController.mm , add this property
 RTAdView *topBanner;
 ```
 
-2. Add the following line to AppController.mm
+2) Add the following line to AppController.mm
 
 ```objective-c
     getScreenSize();
@@ -250,7 +252,7 @@ RTAdView *topBanner;
 
 #####B. Bottom Screen Banner
 
-1. Import the following file to your view controller
+1) Import the following file to your view controller
 
 ```objective-c
  #import "RTAdView.h"
@@ -262,7 +264,7 @@ In AppController.mm , add this property
 RTAdView *bottomBanner;
 ```
 
-2. Add the following line to your view controller
+2) Add the following line to your view controller
 
 ```objective-c
     getScreenSize();
