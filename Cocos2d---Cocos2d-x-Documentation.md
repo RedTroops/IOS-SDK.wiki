@@ -354,7 +354,7 @@ RTAdView *ad;
 
 ---------------
 
-###2. Native
+###3. Native
 
 ######Native Ads are offered in three aspect ratios:
 
