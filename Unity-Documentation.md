@@ -196,13 +196,13 @@ void getScreenSize ()
         UIInterfaceOrientation statusBarOrientation =[UIApplication sharedApplication].statusBarOrientation;
         if (statusBarOrientation==4||statusBarOrientation==3)
         {
-            _heightOfScreen = screenWidth;
-            _widthOfScreen = screenHeight;
+            heightOfScreen = screenWidth;
+            widthOfScreen = screenHeight;
         }
         else if (statusBarOrientation==1||statusBarOrientation==2)
         {
-            _heightOfScreen = screenHeight;
-            _widthOfScreen = screenWidth;
+            heightOfScreen = screenHeight;
+            widthOfScreen = screenWidth;
         }
     }
     
