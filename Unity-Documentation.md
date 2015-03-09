@@ -106,46 +106,84 @@ To call a function from Unity
 
 ```unity
  using UnityEngine;
- using System.Collections;
- 
-     public class RedTroopsMethod : MonoBehaviour {
-     
-         [System.Runtime.InteropServices.DllImport("__Internal")]
-         extern static public void RedTroopsShowAdFunction();
-   
-         void OnGUI()
-         {
-              //checking with a button to call the function
-             if(GUI.Button(new Rect(10*(Screen.width)/100,10*(Screen.height)/100,25*(Screen.width)/100,20*(Screen.height)/100),"CallRedTroopsFunction"))
-             {
-                 RedTroopsShowAdFunction();
-             }
-         }
+using System.Collections;
+
+public class RedTroopsSDK : MonoBehaviour {
+    
+    [System.Runtime.InteropServices.DllImport("__Internal")]
+    extern static public void GetUnityInterstitial();
+    [System.Runtime.InteropServices.DllImport("__Internal")]
+    extern static public void GetUnityBanner();
+
+    void GetInterstitial()
+    {
+        Debug.Log ("Requested Interstitial");
+        GetUnityInterstitial();
+    }
+
+    void GetBanner()
+    {
+        Debug.Log ("Requested Banner");
+        GetUnityBanner();
+    }
+}
+
+Add RedTroopsSDK C# script as a new component to the Game Object which will trigger the ads showing (e.g. GameController).
+
+> Note: If your scripts are in C#, do not forget to add `using System;` to import `Exception`.
+
+To show an interstitial ad:-
+JS:
+```java
+     #if UNITY_IPHONE
+     if (Application.platform == RuntimePlatform.IPhonePlayer) {
+        try{
+            this.GetComponent("RedTroopsSDK").GetComponent("RedTroopsSDK").SendMessage("GetInterstitial");
+        } catch (err){
+            Debug.Log("SDK does not exist");
+        }
      }
+    #endif
+```
+C#:
+```csharp
+     #if UNITY_IPHONE
+     if (Application.platform == RuntimePlatform.IPhonePlayer) {
+        try{
+		this.GetComponent ("RedTroopsSDK").GetComponent ("RedTroopsSDK").SendMessage ("GetInterstitial”);
+	} catch (Exception err){
+        	Debug.Log("SDK does not exist");
+        }
+	}
+    #endif
 ```
 
-2.Now in xCode create a new class (name it AppController) without .xib file.
-and add the following code in AppController.h
-
-```c++
-#ifdef __cplusplus
- extern "C" {
- #endif
-         
-     void RedTroopsShowAdFunction();    
- #ifdef __cplusplus
- }
- #endif
-```
-
-add the following code in AppController.mm
-
-```c++
-void RedTroopsShowAdFunction()
-     {
-      //Implement here the ads method listed below.        
+To show a banner ad:
+JS:
+```java
+     #if UNITY_IPHONE
+     if (Application.platform == RuntimePlatform.IPhonePlayer) {
+        try{
+            this.GetComponent("RedTroopsSDK").GetComponent("RedTroopsSDK").SendMessage(“GetBanner");
+        } catch (err){
+            Debug.Log("SDK does not exist");
+        }
      }
+    #endif
 ```
+C#:
+```csharp
+     #if UNITY_IPHONE
+     if (Application.platform == RuntimePlatform.IPhonePlayer) {
+        try{
+		this.GetComponent ("RedTroopsSDK").GetComponent ("RedTroopsSDK").SendMessage ("GetBanner”);
+	} catch (Exception err){
+        	Debug.Log("SDK does not exist");
+        }
+	}
+    #endif
+```
+
 
 ---------------
 
