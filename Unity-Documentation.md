@@ -26,83 +26,9 @@ RedTroops SDK 2.0 currently features:
 Follow the steps below to get your RedTroops SDK 2.0 running:
 
 
-1) Download the SDK from RedTroops' website.
+1) Download the SDK from RedTroops' website. (The SDK must be added to the exported xCode project, NOT the unity project).
 
-2) Drag & Drop downloaded files (RedTroops.a + include) to your project.
-
-3) Add following frameworks:
-
-<ul>
-<li>SystemConfiguration.framework</li>
-<li>QuartzCore.framework</li>
-<li>CoreGraphics.framework</li>
-<li>Security.framework</li>
-<li>MobileCoreServices.framework</li>
-<li>CoreTelephony.framework</li>
-</ul>
-
-
-###Initial Setup
-
-1) In your app delegate (AppDelegate.m), import RTSessionManager
-
-```objective-c
-    #import "RTSessionManager.h"
-```
-
-
-2) In your app delegate (AppDelegate.m), find the method
-
-```objective-c
-   - (BOOL)application:(UIApplication*)application didFinishLaunchingWithOptions:
-(NSDictionary*)launchOptions
-```
-
-and add the following line of code
-```objective-c
-    [[RTSessionManager defaultManager]startSessionWithAPIKey:@"Your API KEY"];
-```
-* Your API Key: You can find it in RedTroops administration panel.
-  http://developer.dev.redtroops.com/app/index
-
-3)  In your app delegate (AppDelegate.m), find the method
-
-```objective-c
-   - (void)applicationWillEnterForeground:(UIApplication*)application
-```
-and add the following line of code
-```objective-c
-     [[RTSessionManager defaultManager]startSessionWithAPIKey:@"Your API KEY"];
-```
-
-4) In your app delegate (AppDelegate.m), find the method
-
-```objective-c
-    - (void)applicationWillTerminate:(UIApplication *)application
-```
-
-and add the following line of code
-```objective-c
-    [[RTSessionManager defaultManager] endTheSession];
- ```
- 
- 5)   In your app delegate (AppDelegate.m), find the method
-```objective-c
-(void)applicationDidEnterBackground:(UIApplication *)application 
-```
-and add the following line of code
-
-```objective-c
- [[RTSessionManager defaultManager] endTheSession];
-```
-
-
----------------
-####Calling native function from Unity
-
-To call a function from Unity
-
-1.Add this code anywhere in Unity where you would like to call a function in xCode.
+But before exporting the unity project you must add this code:
 
 ```unity
  using UnityEngine;
@@ -185,6 +111,81 @@ C#:
 	}
     #endif
 ```
+
+
+2) Drag & Drop downloaded files (RedTroops.a + include) to your xCode project.
+
+3) Add following frameworks:
+
+<ul>
+<li>SystemConfiguration.framework</li>
+<li>QuartzCore.framework</li>
+<li>CoreGraphics.framework</li>
+<li>Security.framework</li>
+<li>MobileCoreServices.framework</li>
+<li>CoreTelephony.framework</li>
+</ul>
+
+
+###Initial Setup
+
+1) In your app delegate (AppDelegate.m), import RTSessionManager
+
+```objective-c
+    #import "RTSessionManager.h"
+```
+
+
+2) In your app delegate (AppDelegate.m), find the method
+
+```objective-c
+   - (BOOL)application:(UIApplication*)application didFinishLaunchingWithOptions:
+(NSDictionary*)launchOptions
+```
+
+and add the following line of code
+```objective-c
+    [[RTSessionManager defaultManager]startSessionWithAPIKey:@"Your API KEY"];
+```
+* Your API Key: You can find it in RedTroops administration panel.
+  http://developer.dev.redtroops.com/app/index
+
+3)  In your app delegate (AppDelegate.m), find the method
+
+```objective-c
+   - (void)applicationWillEnterForeground:(UIApplication*)application
+```
+and add the following line of code
+```objective-c
+     [[RTSessionManager defaultManager]startSessionWithAPIKey:@"Your API KEY"];
+```
+
+4) In your app delegate (AppDelegate.m), find the method
+
+```objective-c
+    - (void)applicationWillTerminate:(UIApplication *)application
+```
+
+and add the following line of code
+```objective-c
+    [[RTSessionManager defaultManager] endTheSession];
+ ```
+ 
+ 5)   In your app delegate (AppDelegate.m), find the method
+```objective-c
+(void)applicationDidEnterBackground:(UIApplication *)application 
+```
+and add the following line of code
+
+```objective-c
+ [[RTSessionManager defaultManager] endTheSession];
+```
+
+
+---------------
+Now to call a 
+
+
 
 
 ---------------
