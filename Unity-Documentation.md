@@ -29,6 +29,7 @@ Follow the steps below to get your RedTroops SDK 2.0 running:
 1) Download the SDK from RedTroops' website. (The SDK must be added to the exported xCode project, NOT the unity project).
 
 But before exporting the unity project you must add this code:
+You will be able to call these functions anywhere from unity, then these functions will call our ad's methods coming ahead.
 
 ```unity
  using UnityEngine;
@@ -113,7 +114,7 @@ C#:
 ```
 
 
-2) Drag & Drop downloaded files (RedTroops.a + include) to your xCode project.
+2) After downloading the SDK, drag & drop the files (RedTroops.a + include) to your xCode project.
 
 3) Add following frameworks:
 
@@ -183,30 +184,59 @@ and add the following line of code
 
 
 ---------------
-Now to call a 
+Now if you try to build your xCode project, you will face some errors. The functions you declared in unity are missing, do the following to add them:
+
+1) In the xCode project navigator, right click on the "Unity" folder, and click on New File...
+2) From the iOS Source choose C++ File then click next.
+3) Name the file "RedTroopsClass" and also make sure to create a header file.
+4) In RedTroopsClass.h add
+
+```Objective-c
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+    
+    void GetUnityBanner();
+    void GetUnityInterstitial();
+    
+#ifdef __cplusplus
+}
+#endif
+
+```
 
 
+5) In RedTroopsClass.mm add
+
+```Objective-C
+
+void GetUnityBanner()
+{
+        //add Banners method as shown below.
+}
+
+void GetUnityInterstitial()
+{
+    //add Interstitial method as shown below.
+}
+
+```
 
 
 ---------------
-
-
-####RedTroops offer 3 types of ads:
+####RedTroops offer 2 types of ads:
 
 #####1. Banner  (  Top Screen Banner   - Bottom Screen Banner)
 
 #####2. Interstitial
-
-#####3. Native (  1:1  - 6:1  - 1:6 )
-
-
 
 
 
 
 
 ######Before adding a banner or interstitial:
-In AppController.mm , add these 2 properties
+In RedTroopsClass.mm , add these 2 properties
 
 ```objective-c
 float heightOfScreen;
@@ -255,7 +285,7 @@ void getScreenSize ()
 
 #####A. Top Screen Banner
 
-1) Import the following file to AppController.mm
+1) Import the following file to RedTroopsClass.mm
 
 ```objective-c
 #import “RTAdView.h"
@@ -267,7 +297,7 @@ In AppController.mm , add this property
 RTAdView *topBanner;
 ```
 
-2) Add the following line to AppController.mm
+2) Add the following method to RedTroopsClass.mm
 
 ```objective-c
     getScreenSize();
@@ -348,7 +378,7 @@ Note 2: Hidding the adView will result in deleting it. Instead use the following
     #import "RTAdView.h"
 ```
 
-In AppController.mm , add this property
+In RedTroopsClass.mm , add this property
 
 ```objective-c
 RTAdView *ad;
@@ -365,116 +395,6 @@ RTAdView *ad;
     [ad loadRequest:[RTAdRequest request]];
 ```
 
----------------
-
-###2. Native
-
-######Native Ads are offered in three aspect ratios:
-
-######A) 1 : 1  
-######B) 6 : 1  
-######C) 1 : 6
-
-
-####A) 1 : 1
-
-1. Import the following file to your view controller
-
-```objective-c
-	#import "RTAdView.h"
-```	
-
-In AppController.mm , add this property
-
-```objective-c
-      RTAdView *native;
-```
-
-2. Add the following line to your view controller
-
-```objective-c
-    native = [[RTAdView alloc] initWithSize:RTAdNative1to1];
-    native.frame = CGRectMake(100,400,300,300);
-    [[[UIApplication sharedApplication]keyWindow]addSubview:native];
-    [[[UIApplication sharedApplication]keyWindow]bringSubviewToFront:native];
-    [native prepareAd];
-    [native loadRequest:[RTAdRequest request]];
-```
-
-######Second line of code means that the ad will be on position (x=100,y=400) with size (width=300, height=300). 
-
-####B) 6 : 1
-
-1. Import the following file to your view controller
-
-```objective-c
-	#import "RTAdView.h"
-```			
-			
-In AppController.mm , add this property
-
-```objective-c
-RTAdView *native;
-```
-
-2. Add the following line to your view controller
-
-```objective-c
-    native = [[RTAdView alloc] initWithSize:RTAdNative6to1];
-    native.frame = CGRectMake(100,400,300,50);
-    [[[UIApplication sharedApplication]keyWindow]addSubview:native];
-    [[[UIApplication sharedApplication]keyWindow]bringSubviewToFront:native];
-    [native prepareAd];
-    [native loadRequest:[RTAdRequest request]];
-```
-
-######Second line of code means that the ad will be on position (x=100,y=400) with size (width=300, height=50).
-
-
-
-####C) 1 : 6
-
-1. Import the following file to your view controller
-
-```objective-c
-	#import "RTAdView.h"
-```	
-
-In AppController.mm , add this property
-
-```objective-c
-RTAdView *native;
-```
-
-2. Add the following lines to your view controller
-
-```objective-c
-    native = [[RTAdView alloc] initWithSize:RTAdNative1to6];
-    native.frame = CGRectMake(100,400,50,300);
-    [[[UIApplication sharedApplication]keyWindow]addSubview:native];
-    [[[UIApplication sharedApplication]keyWindow]bringSubviewToFront:native];
-    [native prepareAd];
-    [native loadRequest:[RTAdRequest request]];
-```
-
-
-######Second line of code means that the ad will be on position (x=100,y=400) with size (width=50, height=300).
-
-######Important Notes: 
-
-Note 1.Native ads can be placed anywhere INSIDE the screen. Placing the ad outside the boarder of the screen will result in deleteing the ad. (This also apply after device orientation)
-
-Note 2.Sizes are limited to:
-
-######1:1 —> Minimum 50x50 and Maximum 300x300
-######6:1 —> Minimum 300x50 and Maximum 3750x625
-######1:6 —> Minimum 50x300 and Maximum 625x3750
-
-Note 3: Hidding the adView will result in deleting it. Instead use the following method
-
-```objective-c
- [self.adView removeTheAd];
-```
 ---------------
 Use following method to remove the ad
 
