@@ -127,6 +127,7 @@ public class RedTroopsSDK : MonoBehaviour {
         GetUnityBanner();
     }
 }
+```
 
 Add RedTroopsSDK C# script as a new component to the Game Object which will trigger the ads showing (e.g. GameController).
 
@@ -134,6 +135,7 @@ Add RedTroopsSDK C# script as a new component to the Game Object which will trig
 
 To show an interstitial ad:-
 JS:
+
 ```java
      #if UNITY_IPHONE
      if (Application.platform == RuntimePlatform.IPhonePlayer) {
