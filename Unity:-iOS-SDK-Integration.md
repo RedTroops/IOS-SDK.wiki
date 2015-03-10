@@ -1,118 +1,15 @@
-<p align="center">
-<img src="http://redtroops.com/images/logo_large.png" alt="RedTroops" width="150px">
-</p>
-
-
-#RedTroops SDK 2.0 for IOS
-##Unity Documentation
-Requirements: **IOS 6.0 +**
-
 ###Getting Started
 
-RedTroops SDK 2.0 currently features:
+Follow the steps in [Unity SDK Integration](https://github.com/RedTroops/Unity-SDK) before proceeding.
 
-**Push Notifications.**
-
-**Send user spent time.**
-
-**3 types of (HTML5/Image) ads.**
-
+###Setting Up RedTroops SDK 2.0 In Your Project
 
 ---------------
 #####Before adding any of the following to your code, make sure to change the target file extension from (.cpp) to (.mm). 
 ---------------
-**Setting Up RedTroops SDK 2.0 In Your Project**
-
 Follow the steps below to get your RedTroops SDK 2.0 running:
 
-
 1) Download the SDK from RedTroops' website. (The SDK must be added to the exported xCode project, NOT the unity project).
-
-But before exporting the unity project you must add this code:
-You will be able to call these functions anywhere from unity, then these functions will call our ad's methods coming ahead.
-
-```unity
- using UnityEngine;
-using System.Collections;
-
-public class RedTroopsSDK : MonoBehaviour {
-    
-    [System.Runtime.InteropServices.DllImport("__Internal")]
-    extern static public void GetUnityInterstitial();
-    [System.Runtime.InteropServices.DllImport("__Internal")]
-    extern static public void GetUnityBanner();
-
-    void GetInterstitial()
-    {
-        Debug.Log ("Requested Interstitial");
-        GetUnityInterstitial();
-    }
-
-    void GetBanner()
-    {
-        Debug.Log ("Requested Banner");
-        GetUnityBanner();
-    }
-}
-```
-
-Add RedTroopsSDK C# script as a new component to the Game Object which will trigger the ads showing (e.g. GameController).
-
-> Note: If your scripts are in C#, do not forget to add `using System;` to import `Exception`.
-
-To show an interstitial ad:-
-JS:
-
-```java
-     #if UNITY_IPHONE
-     if (Application.platform == RuntimePlatform.IPhonePlayer) {
-        try{
-            this.GetComponent("RedTroopsSDK").GetComponent("RedTroopsSDK").SendMessage("GetInterstitial");
-        } catch (err){
-            Debug.Log("SDK does not exist");
-        }
-     }
-    #endif
-```
-C#:
-```csharp
-     #if UNITY_IPHONE
-     if (Application.platform == RuntimePlatform.IPhonePlayer) {
-        try{
-		this.GetComponent ("RedTroopsSDK").GetComponent ("RedTroopsSDK").SendMessage ("GetInterstitial”);
-	} catch (Exception err){
-        	Debug.Log("SDK does not exist");
-        }
-	}
-    #endif
-```
-
-To show a banner ad:
-JS:
-```java
-     #if UNITY_IPHONE
-     if (Application.platform == RuntimePlatform.IPhonePlayer) {
-        try{
-            this.GetComponent("RedTroopsSDK").GetComponent("RedTroopsSDK").SendMessage(“GetBanner");
-        } catch (err){
-            Debug.Log("SDK does not exist");
-        }
-     }
-    #endif
-```
-C#:
-```csharp
-     #if UNITY_IPHONE
-     if (Application.platform == RuntimePlatform.IPhonePlayer) {
-        try{
-		this.GetComponent ("RedTroopsSDK").GetComponent ("RedTroopsSDK").SendMessage ("GetBanner”);
-	} catch (Exception err){
-        	Debug.Log("SDK does not exist");
-        }
-	}
-    #endif
-```
-
 
 2) After downloading the SDK, drag & drop the files (RedTroops.a + include) to your xCode project.
 
