@@ -154,45 +154,12 @@ void getScreenSize ()
 
 void GetUnityBanner()
 {
-    
+    //add here the banner's methods listed below
 }
 
 void GetUnityInterstitial()
 {
-    
-}
-
-```
-
-
-```Objective-c
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-    
-    void GetUnityBanner();
-    void GetUnityInterstitial();
-    
-#ifdef __cplusplus
-}
-#endif
-
-```
-
-
-5) In RedTroopsClass.mm add
-
-```Objective-C
-
-void GetUnityBanner()
-{
-        //add Banners method as shown below.
-}
-
-void GetUnityInterstitial()
-{
-    //add Interstitial method as shown below.
+    //add here the interstitial's method listed below
 }
 
 ```
@@ -205,73 +172,21 @@ void GetUnityInterstitial()
 
 #####2. Interstitial
 
-
-
-
-
-######Before adding a banner or interstitial:
-In RedTroopsClass.mm , add these 2 properties
-
-```objective-c
-float heightOfScreen;
-float widthOfScreen;
-```
-
-add the following method (this method will give the current screen width and height using any iOS)
-```objective-c
-void getScreenSize ()
-{
-    
-    NSString *osVersion = [[UIDevice currentDevice] systemVersion];
-    float osVERSION = [osVersion floatValue];
-    
-    CGRect screenRect = [[UIScreen mainScreen] bounds];
-    CGFloat screenWidth = screenRect.size.width;
-    CGFloat screenHeight = screenRect.size.height;
-    
-    if (osVERSION >= 8)
-    {
-        heightOfScreen = screenHeight;
-        widthOfScreen = screenWidth;
-        
-    }
-    
-    else
-    {
-        UIInterfaceOrientation statusBarOrientation =[UIApplication sharedApplication].statusBarOrientation;
-        if (statusBarOrientation==4||statusBarOrientation==3)
-        {
-            heightOfScreen = screenWidth;
-            widthOfScreen = screenHeight;
-        }
-        else if (statusBarOrientation==1||statusBarOrientation==2)
-        {
-            heightOfScreen = screenHeight;
-            widthOfScreen = screenWidth;
-        }
-    }
-    
-}
-```
+---------------
 
 ###1. Banner 
 
 
 #####A. Top Screen Banner
 
-1) Import the following file to RedTroopsClass.mm
 
-```objective-c
-#import “RTAdView.h"
-```
-
-In AppController.mm , add this property
+In RedTroopsClass.mm , add this property
 
 ```objective-c
 RTAdView *topBanner;
 ```
 
-2) Add the following method to RedTroopsClass.mm
+2) Add the following code in the  GetUnityBanner()
 
 ```objective-c
     getScreenSize();
@@ -297,19 +212,14 @@ RTAdView *topBanner;
 
 #####B. Bottom Screen Banner
 
-1) Import the following file to your view controller
 
-```objective-c
- #import "RTAdView.h"
-``` 
- 
-In AppController.mm , add this property
+In RedTroopsClass.mm , add this property
 
 ```objective-c
 RTAdView *bottomBanner;
 ```
 
-2) Add the following line to your view controller
+2) Add the following code to GetUnityBanner() 
 
 ```objective-c
     getScreenSize();
@@ -347,10 +257,6 @@ Note 2: Hidding the adView will result in deleting it. Instead use the following
 
 ###2. Interstitial 
 
-1) Import the following file to your view controller
-```objective-c
-    #import "RTAdView.h"
-```
 
 In RedTroopsClass.mm , add this property
 
@@ -358,7 +264,7 @@ In RedTroopsClass.mm , add this property
 RTAdView *ad;
 ```
 
-2) Add the following line to your view controller
+ Add the following code to GetUnityInterstitial()
 ```objective-c
     getScreenSize();
     ad = [[RTAdView alloc] initWithSize:RTAdPopUp];
