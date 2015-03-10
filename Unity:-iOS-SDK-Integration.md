@@ -5,8 +5,7 @@ Follow the steps in [Unity SDK Integration](https://github.com/RedTroops/Unity-S
 ###Setting Up RedTroops SDK 2.0 In Your Project
 
 ---------------
-#####Before adding any of the following to your code, make sure to change the target file extension from (.cpp) to (.mm). 
----------------
+
 Follow the steps below to get your RedTroops SDK 2.0 running:
 
 1) Download the SDK from RedTroops' website. (The SDK must be added to the exported xCode project, NOT the unity project).
@@ -81,13 +80,16 @@ and add the following line of code
 
 
 ---------------
-Now if you try to build your xCode project, you will face some errors. The functions you declared in unity are missing, do the following to add them:
+Now if you try to build your xCode project, you will face some errors. The functions you declared in unity are missing, follow these steps to add them
 
 1) In the xCode project navigator, right click on the "Unity" folder, and click on New File...
 
 2) From the iOS Source choose C++ File then click next.
 
 3) Name the file "RedTroopsClass" and also make sure to create a header file.
+
+#####Make sure to change the target file extension from (RedTroopsClass.cpp) to (RedTroopsClass.mm). 
+
 
 4) Add this code to RedTroopsClass.h 
 
