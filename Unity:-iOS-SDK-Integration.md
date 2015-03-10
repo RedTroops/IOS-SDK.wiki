@@ -84,9 +84,86 @@ and add the following line of code
 Now if you try to build your xCode project, you will face some errors. The functions you declared in unity are missing, do the following to add them:
 
 1) In the xCode project navigator, right click on the "Unity" folder, and click on New File...
+
 2) From the iOS Source choose C++ File then click next.
+
 3) Name the file "RedTroopsClass" and also make sure to create a header file.
-4) In RedTroopsClass.h add
+
+4) Add this code to RedTroopsClass.h 
+
+```Objective-c
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+    
+    void GetUnityBanner();
+    void GetUnityInterstitial();
+
+#ifdef __cplusplus
+}
+#endif
+
+```
+
+
+and add this code to RedTroopsClass.mm
+
+```Objective-c
+
+#import "RTAdView.h"
+
+
+float heightOfScreen;
+float widthOfScreen;
+
+
+void getScreenSize ()
+{
+    
+    NSString *osVersion = [[UIDevice currentDevice] systemVersion];
+    float osVERSION = [osVersion floatValue];
+    
+    CGRect screenRect = [[UIScreen mainScreen] bounds];
+    CGFloat screenWidth = screenRect.size.width;
+    CGFloat screenHeight = screenRect.size.height;
+    
+    if (osVERSION >= 8)
+    {
+        heightOfScreen = screenHeight;
+        widthOfScreen = screenWidth;
+        
+    }
+    
+    else
+    {
+        UIInterfaceOrientation statusBarOrientation =[UIApplication sharedApplication].statusBarOrientation;
+        if (statusBarOrientation==4||statusBarOrientation==3)
+        {
+            heightOfScreen = screenWidth;
+            widthOfScreen = screenHeight;
+        }
+        else if (statusBarOrientation==1||statusBarOrientation==2)
+        {
+            heightOfScreen = screenHeight;
+            widthOfScreen = screenWidth;
+        }
+    }
+    
+}
+
+void GetUnityBanner()
+{
+    
+}
+
+void GetUnityInterstitial()
+{
+    
+}
+
+```
+
 
 ```Objective-c
 
