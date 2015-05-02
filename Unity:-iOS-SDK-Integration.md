@@ -2,11 +2,11 @@
 
 Follow the steps in [Unity SDK Integration](https://github.com/RedTroops/Unity-SDK) before proceeding.
 
-###Setting Up RedTroops SDK 2.0 In Your Project
+###Setting Up RedTroops SDK 3.0 In Your Project
 
 ---------------
 
-Follow the steps below to get your RedTroops SDK 2.0 running:
+Follow the steps below to get your RedTroops SDK 3.0 running:
 
 1) Download the SDK from RedTroops' website. (The SDK must be added to the exported xCode project, NOT the unity project).
 
@@ -209,7 +209,7 @@ RTAdView *topBanner;
     [[[[[UIApplication sharedApplication] keyWindow] subviews] objectAtIndex:0] addSubview: topBanner];
     [[[[[UIApplication sharedApplication] keyWindow] subviews] objectAtIndex:0] bringSubviewToFront: topBanner];
     [topBanner prepareAd];
-    [topBanner loadRequest:[RTAdRequest request]];
+    [topBanner loadRequest];
 ```
 
 #####B. Bottom Screen Banner
@@ -242,7 +242,7 @@ RTAdView *bottomBanner;
     [[[[[UIApplication sharedApplication] keyWindow] subviews] objectAtIndex:0] addSubview: bottomBanner];
     [[[[[UIApplication sharedApplication] keyWindow] subviews] objectAtIndex:0] bringSubviewToFront: bottomBanner];
     [bottomBanner prepareAd];
-    [bottomBanner loadRequest:[RTAdRequest request]];
+    [bottomBanner loadRequest];
 ```
 
 
@@ -274,7 +274,7 @@ RTAdView *ad;
    [[[[[UIApplication sharedApplication] keyWindow] subviews] objectAtIndex:0] addSubview: ad];
     [[[[[UIApplication sharedApplication] keyWindow] subviews] objectAtIndex:0] bringSubviewToFront: ad];
     [ad prepareAd];
-    [ad loadRequest:[RTAdRequest request]];
+    [ad loadRequest];
 ```
 
 ---------------
