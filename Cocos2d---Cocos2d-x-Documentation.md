@@ -413,6 +413,7 @@ Import the following file to your view controller
 
 ```objective-c
 #import "RTAudioAd.h"
+#import <AVFoundation/AVFoundation.h>
 ```
 
 add this object
