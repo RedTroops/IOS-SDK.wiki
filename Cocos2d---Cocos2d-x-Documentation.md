@@ -3,28 +3,28 @@
 </p>
 
 
-#RedTroops SDK 2.0 for IOS
+#RedTroops SDK 3.0 for IOS
 ##Cocos2d - Cocos2d-x Documentation
 Requirements: **IOS 6.0 +**
 
 ###Getting Started
 
-RedTroops SDK 2.0 currently features:
+RedTroops SDK 3.0 currently features:
 
 **Push Notifications.**
 
 **Send user spent time.**
 
-**3 types of (HTML5/Image) ads.**
+**4 types of (HTML5/Image/Audio) ads.**
 
 
 ---------------
 #####For Cocos2d-x
 #####Before adding any of the following to your code, make sure to change the target file extension from (.cpp) to (.mm). 
 ---------------
-**Setting Up RedTroops SDK 2.0 In Your Project**
+**Setting Up RedTroops SDK 3.0 In Your Project**
 
-Follow the steps below to get your RedTroops SDK 2.0 running:
+Follow the steps below to get your RedTroops SDK 3.0 running:
 
 
 1) Download the SDK from RedTroops' website.
@@ -147,7 +147,7 @@ void HelloWorld::obCCalling()
 
 #####2. Interstitial
 
-#####3. Native (  1:1  - 6:1  - 1:6 )
+#####3. Native
 
 #####4. Audio
 
