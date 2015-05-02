@@ -149,6 +149,7 @@ void HelloWorld::obCCalling()
 
 #####3. Native (  1:1  - 6:1  - 1:6 )
 
+#####4. Audio
 
 
 
@@ -233,7 +234,7 @@ RTAdView *topBanner;
     [[[[[UIApplication sharedApplication]keyWindow]subviews]objectAtIndex:0]addSubview:topBanner];
     [[[[[UIApplication sharedApplication]keyWindow]subviews]objectAtIndex:0]bringSubviewToFront: topBanner];
     [topBanner prepareAd];
-    [topBanner loadRequest:[RTAdRequest request]];
+    [topBanner loadRequest];
 ```
 
 #####B. Bottom Screen Banner
@@ -269,7 +270,7 @@ RTAdView *bottomBanner;
     [[[[[UIApplication sharedApplication]keyWindow]subviews]objectAtIndex:0]addSubview:bottomBanner];
     [[[[[UIApplication sharedApplication]keyWindow]subviews]objectAtIndex:0]bringSubviewToFront: bottomBanner];
     [bottomBanner prepareAd];
-    [bottomBanner loadRequest:[RTAdRequest request]];
+    [bottomBanner loadRequest];
 ```
 
 
@@ -349,21 +350,13 @@ RTAdView *ad;
     [[[[[UIApplication sharedApplication]keyWindow]subviews]objectAtIndex:0]addSubview:ad];
     [[[[[UIApplication sharedApplication]keyWindow]subviews]objectAtIndex:0]bringSubviewToFront:ad];
     [ad prepareAd];
-    [ad loadRequest:[RTAdRequest request]];
+    [ad loadRequest];
 ```
 
 ---------------
 
 ###3. Native
 
-######Native Ads are offered in three aspect ratios:
-
-######A) 1 : 1  
-######B) 6 : 1  
-######C) 1 : 6
-
-
-####A) 1 : 1
 
 1. Import the following file to your view controller
 
@@ -381,82 +374,22 @@ RTAdView * native;
 
 ```objective-c
     native = [[RTAdView alloc] initWithSize:RTAdNative1to1];
-    native.frame = CGRectMake(100,400,300,300);
-    [[[UIApplication sharedApplication]keyWindow]addSubview:native];
-    [[[UIApplication sharedApplication]keyWindow]bringSubviewToFront:native];
-    [native prepareAd];
-    [native loadRequest:[RTAdRequest request]];
-```
-
-######Third line of code means that the ad will be on position (x=100,y=400) with size (width=300, height=300). 
-
-####B) 6 : 1
-
-1. Import the following file to your view controller
-
-```objective-c
-	#import "RTAdView.h"
-```			
-
-In ObjCCalls.mm , add this property
-
-```objective-c
-RTAdView *native;
-```			
-
-2. Add the following line to your view controller
-
-```objective-c
-    native = [[RTAdView alloc] initWithSize:RTAdNative6to1];
     native.frame = CGRectMake(100,400,300,50);
     [[[UIApplication sharedApplication]keyWindow]addSubview:native];
     [[[UIApplication sharedApplication]keyWindow]bringSubviewToFront:native];
     [native prepareAd];
-    [native loadRequest:[RTAdRequest request]];
+    [native loadRequest];
 ```
 
-######Third line of code means that the ad will be on position (x=100,y=400) with size (width=300, height=50).
+######Third line of code means that the ad will be on position (x=100,y=400) with size (width=300, height=50). 
 
 
-
-####C) 1 : 6
-
-1. Import the following file to your view controller
-
-```objective-c
-	#import "RTAdView.h"
-```	
-
-In ObjCCalls.mm , add this property
-
-```objective-c
-RTAdView *native;
-```
-
-2. Add the following lines to your view controller
-
-```objective-c
-    native = [[RTAdView alloc] initWithSize:RTAdNative1to6];
-    native.frame = CGRectMake(100,400,50,300);
-    [[[UIApplication sharedApplication]keyWindow]addSubview:native];
-    [[[UIApplication sharedApplication]keyWindow]bringSubviewToFront:native];
-    [native prepareAd];
-    [native loadRequest:[RTAdRequest request]];
-
-```
-
-
-######Third line of code means that the ad will be on position (x=100,y=400) with size (width=50, height=300).
 
 ######Important Notes: 
 
 Note 1.Native ads can be placed anywhere INSIDE the screen. Placing the ad outside the boarder of the screen will result in deleteing the ad. (This also apply after device orientation)
 
-Note 2.Sizes are limited to:
-
-######1:1 —> Minimum 50x50 and Maximum 300x300
-######6:1 —> Minimum 300x50 and Maximum 3750x625
-######1:6 —> Minimum 50x300 and Maximum 625x3750
+Note 2.The Native must be initialized with respect to the following aspect ratios (4:1 , 3:2).
 
 Note 3: Hidding the adView will result in deleting it. Instead use the following method
 
@@ -468,6 +401,42 @@ Use following method to remove the ad
 
 ```objective-c
  [myAd removeTheAd];
+```
+
+---------------
+
+###Audio
+
+The Audio Ad will play an audio file.
+
+Import the following file to your view controller
+
+```objective-c
+#import "RTAudioAd.h"
+```
+
+add this object
+
+```objective-c
+AVPlayerItem *playerItem;
+add this to play an audio ad
+    RTAudioAd *audio = [[RTAudioAd alloc]initWithSize:RTAdAudio];
+    [audio playAudioAd];
+
+    [[NSNotificationCenter defaultCenter] addObserver:self
+                                             selector:@selector(playerItemDidReachEnd:)
+                                                 name:AVPlayerItemDidPlayToEndTimeNotification
+                                               object:playerItem];
+```
+
+
+and this method is called after the audio ad finished playing
+
+
+```objective-c
+-(void)playerItemDidReachEnd:(NSNotification *) notification {
+    NSLog(@"The Ad finished");
+}
 ```
 
 ---------------
