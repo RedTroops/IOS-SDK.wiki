@@ -345,6 +345,8 @@ RTAdView *ad;
 
 2) Add the following line to your view controller
 ```objective-c
+
+    getScreenSize();
     ad= [[RTAdView alloc] initWithSize:RTAdPopUp];
     ad.frame = CGRectMake(0,0,widthOfScreen,heightOfScreen);
     [[[[[UIApplication sharedApplication]keyWindow]subviews]objectAtIndex:0]addSubview:ad];
