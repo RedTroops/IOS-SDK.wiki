@@ -3,13 +3,13 @@
 </p>
 
 
-#RedTroops SDK 3.0 for IOS
+#RedTroops SDK 3.1.1 for IOS
 ##Cocos2d - Cocos2d-x Documentation
 Requirements: **IOS 6.0 +**
 
 ###Getting Started
 
-RedTroops SDK 3.0 currently features:
+RedTroops SDK 3.1.1 currently features:
 
 **Push Notifications.**
 
@@ -22,9 +22,9 @@ RedTroops SDK 3.0 currently features:
 #####For Cocos2d-x
 #####Before adding any of the following to your code, make sure to change the target file extension from (.cpp) to (.mm). 
 ---------------
-**Setting Up RedTroops SDK 3.0 In Your Project**
+**Setting Up RedTroops SDK 3.1.1 In Your Project**
 
-Follow the steps below to get your RedTroops SDK 3.0 running:
+Follow the steps below to get your RedTroops SDK 3.1.1 running:
 
 
 1) Download the SDK from RedTroops' website.
@@ -235,6 +235,8 @@ RTAdView *topBanner;
     [[[[[UIApplication sharedApplication]keyWindow]subviews]objectAtIndex:0]bringSubviewToFront: topBanner];
     [topBanner prepareAd];
     [topBanner loadRequest];
+    [topBanner showAd];
+
 ```
 
 #####B. Bottom Screen Banner
@@ -271,13 +273,17 @@ RTAdView *bottomBanner;
     [[[[[UIApplication sharedApplication]keyWindow]subviews]objectAtIndex:0]bringSubviewToFront: bottomBanner];
     [bottomBanner prepareAd];
     [bottomBanner loadRequest];
+    [bottomBanner showAd];
+
 ```
 
 
 ######Important notes:
 Note 1: Banner’s size and position are fixed, changing any will result in removing them from the view.
 
-Note 2: Hidding the adView will result in deleting it. Instead use the following method.
+Note 2: "showAd" method could be called anytime after "loadRequest" even in another method.
+
+Note 3: Hidding the adView will result in deleting it. Instead use the following method.
 
 ```objective-c
  [bottomBanner removeTheAd];
@@ -343,7 +349,8 @@ In ObjCCalls.mm , add this property
 RTAdView *ad;
 ```
 
-2) Add the following line to your view controller
+2) Add the following lines to prepare the Ad
+
 ```objective-c
 
     getScreenSize();
@@ -355,6 +362,13 @@ RTAdView *ad;
     [ad loadRequest];
 ```
 
+4) Add the following lines to show the Ad
+
+```objective-c
+
+    [ad showAd];
+
+```
 ---------------
 
 ###3. Native
@@ -376,24 +390,23 @@ RTAdView * native;
 
 ```objective-c
     native = [[RTAdView alloc] initWithSize:RTAdNative1to1];
-    native.frame = CGRectMake(100,400,300,50);
+    native.frame = CGRectMake(100,400,300,100);
     [[[UIApplication sharedApplication]keyWindow]addSubview:native];
     [[[UIApplication sharedApplication]keyWindow]bringSubviewToFront:native];
     [native prepareAd];
     [native loadRequest];
+    [native showAd];
+
 ```
 
-######Third line of code means that the ad will be on position (x=100,y=400) with size (width=300, height=50). 
-
+######Third line of code means that the ad will be on position (x=100,y=400) with size (width=300, height=100). 
 
 
 ######Important Notes: 
 
 Note 1.Native ads can be placed anywhere INSIDE the screen. Placing the ad outside the boarder of the screen will result in deleteing the ad. (This also apply after device orientation)
 
-Note 2.The Native must be initialized with respect to the following aspect ratios (4:1 , 3:2).
-
-Note 3: Hidding the adView will result in deleting it. Instead use the following method
+Note 2: Hidding the adView will result in deleting it. Instead use the following method
 
 ```objective-c
  [native removeTheAd];
