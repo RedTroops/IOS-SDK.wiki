@@ -2,11 +2,11 @@
 
 Follow the steps in [Unity SDK Integration](https://github.com/RedTroops/Unity-SDK) before proceeding.
 
-###Setting Up RedTroops SDK 3.0 In Your Project
+###Setting Up RedTroops SDK 3.1.1 In Your Project
 
 ---------------
 
-Follow the steps below to get your RedTroops SDK 3.0 running:
+Follow the steps below to get your RedTroops SDK 3.1.1 running:
 
 1) Download the SDK from RedTroops' website. (The SDK must be added to the exported xCode project, NOT the unity project).
 
@@ -210,6 +210,8 @@ RTAdView *topBanner;
     [[[[[UIApplication sharedApplication] keyWindow] subviews] objectAtIndex:0] bringSubviewToFront: topBanner];
     [topBanner prepareAd];
     [topBanner loadRequest];
+    [topBanner showAd];
+
 ```
 
 #####B. Bottom Screen Banner
@@ -243,13 +245,17 @@ RTAdView *bottomBanner;
     [[[[[UIApplication sharedApplication] keyWindow] subviews] objectAtIndex:0] bringSubviewToFront: bottomBanner];
     [bottomBanner prepareAd];
     [bottomBanner loadRequest];
+    [bottomBanner showAd];
+
 ```
 
 
 ######Important notes:
 Note 1: Banner’s size and position are fixed, changing any will result in removing them from the view.
 
-Note 2: Hidding the adView will result in deleting it. Instead use the following method.
+Note 2: "showAd" method could be called anytime after "loadRequest" even in another method.
+
+Note 3: Hidding the adView will result in deleting it. Instead use the following method.
 
 ```objective-c
  [self.adView removeTheAd];
@@ -274,8 +280,12 @@ RTAdView *ad;
    [[[[[UIApplication sharedApplication] keyWindow] subviews] objectAtIndex:0] addSubview: ad];
     [[[[[UIApplication sharedApplication] keyWindow] subviews] objectAtIndex:0] bringSubviewToFront: ad];
     [ad prepareAd];
-    [ad loadRequest];
+    [ad loadRequest];  
+    [ad showAd];
+
 ```
+
+Note: "showAd" could be called anytime after "loadRequest", even in another method.
 
 ---------------
 Use following method to remove the ad
