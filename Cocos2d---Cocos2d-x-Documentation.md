@@ -3,28 +3,28 @@
 </p>
 
 
-#RedTroops SDK 3.1.1 for IOS
+#RedTroops SDK 3.2.0 for IOS
 ##Cocos2d - Cocos2d-x Documentation
 Requirements: **IOS 6.0 +**
 
 ###Getting Started
 
-RedTroops SDK 3.1.1 currently features:
+RedTroops SDK 3.2.0 currently features:
 
 **Push Notifications.**
 
 **Send user spent time.**
 
-**4 types of (HTML5/Image/Audio) ads.**
+**4 types of (HTML5/Image/Video/Audio) ads.**
 
 
 ---------------
 #####For Cocos2d-x
 #####Before adding any of the following to your code, make sure to change the target file extension from (.cpp) to (.mm). 
 ---------------
-**Setting Up RedTroops SDK 3.1.1 In Your Project**
+**Setting Up RedTroops SDK 3.2.0 In Your Project**
 
-Follow the steps below to get your RedTroops SDK 3.1.1 running:
+Follow the steps below to get your RedTroops SDK 3.2.0 running:
 
 
 1) Download the SDK from RedTroops' website.
@@ -150,6 +150,9 @@ void HelloWorld::obCCalling()
 #####3. Native
 
 #####4. Audio
+
+#####5. Video
+
 
 
 
@@ -302,6 +305,7 @@ float widthOfScreen;
 ```
 
 add the following method (this method will give the current screen width and height using any iOS)
+
 ```objective-c
 void getScreenSize ()
 {
@@ -383,7 +387,7 @@ RTAdView *ad;
 In ObjCCalls.mm , add this property
 
 ```objective-c
-RTAdView * native;
+      RTAdView * native;
 ```
 
 2. Add the following line to your view controller
@@ -411,8 +415,8 @@ Note 2: Hidding the adView will result in deleting it. Instead use the following
 ```objective-c
  [native removeTheAd];
 ```
----------------
-Use following method to remove the ad
+
+Note 3: Use following method to remove the ad
 
 ```objective-c
  [myAd removeTheAd];
@@ -420,7 +424,7 @@ Use following method to remove the ad
 
 ---------------
 
-###Audio
+###4. Audio
 
 The Audio Ad will play an audio file.
 
@@ -450,12 +454,110 @@ and this method is called after the audio ad finished playing
 
 
 ```objective-c
--(void)playerItemDidReachEnd:(NSNotification *) notification {
+void playerItemDidReachEnd:(NSNotification *) notification {
     NSLog(@"The Ad finished");
 }
 ```
 
 ---------------
+
+###5. Video
+
+
+In the targeted viewController.m , add these 2 properties
+
+```objective-c
+float heightOfScreen;
+float widthOfScreen;
+```
+
+and the following method (this method will give the current screen width and height using any iOS)
+
+```objective-c
+
+void getScreenSize()
+{
+    NSString *osVersion = [[UIDevice currentDevice] systemVersion];
+    float osVERSION = [osVersion floatValue];
+    CGRect screenRect = [[UIScreen mainScreen] bounds];
+    CGFloat screenWidth = screenRect.size.width;
+    CGFloat screenHeight = screenRect.size.height;
+    if (osVERSION >= 8)
+    {
+        _heightOfScreen = screenHeight;
+        _widthOfScreen = screenWidth;
+    }
+    else
+    {
+        UIInterfaceOrientation statusBarOrientation =[UIApplication sharedApplication].statusBarOrientation;
+        if (statusBarOrientation==4||statusBarOrientation==3)
+        {
+            _heightOfScreen = screenWidth;
+            _widthOfScreen = screenHeight;
+        }
+        else if (statusBarOrientation==1||statusBarOrientation==2)
+        {
+            _heightOfScreen = screenHeight;
+            _widthOfScreen = screenWidth;
+        }
+    }
+}
+```
+
+
+1) Import the following file to your view controller
+
+```objective-c
+    #import "RTVideo.h"
+```
+
+2) In the ViewController.m Interface
+
+
+```objective-c
+
+@interface ViewController ()
+
+@end
+
+```
+
+
+Add the following property
+
+```objective-c
+
+   RTVideo *videoAd;
+```
+
+3) Add the following lines to get video ad
+
+```objective-c
+
+    [self getScreenSize];
+    self.videoAd = [[RTVideo alloc]initWithSize:RTAdVideo];
+    self.videoAd .frame = CGRectMake(0, 0, _widthOfScreen*2, _heightOfScreen*2);
+    [self.view addSubview:self.videoAd ];
+    [[[[[UIApplication sharedApplication]keyWindow]subviews]objectAtIndex:0]addSubview:self.videoAd];
+    [[[[[UIApplication sharedApplication]keyWindow]subviews]objectAtIndex:0]bringSubviewToFront:self.videoAd];
+
+    [self.videoAd  prepareAd];
+    [self.videoAd  playAd];
+    [self.videoAd  addObserver:self forKeyPath:@"frame" options:0 context:NULL];
+```
+
+4) Add this method, which will be called after closing the ad.
+
+```objective-c
+
+- (void)observeValueForKeyPath:(NSString *)keyPath ofObject:(id)object change:(NSDictionary *)change context:(void *)context
+{
+    NSLog(@"Video ad closed");
+    [self.videoAd  removeObserver:self forKeyPath:@"frame"];
+}
+```
+------------------
+
 
 ###Push Notifications
 
