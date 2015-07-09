@@ -2,11 +2,11 @@
 
 Follow the steps in [Unity SDK Integration](https://github.com/RedTroops/Unity-SDK) before proceeding.
 
-###Setting Up RedTroops SDK 3.1.1 In Your Project
+###Setting Up RedTroops SDK 3.2.0 In Your Project
 
 ---------------
 
-Follow the steps below to get your RedTroops SDK 3.1.1 running:
+Follow the steps below to get your RedTroops SDK 3.2.0 running:
 
 1) Download the SDK from RedTroops' website. (The SDK must be added to the exported xCode project, NOT the unity project).
 
@@ -174,6 +174,8 @@ void GetUnityInterstitial()
 
 #####2. Interstitial
 
+#####3. Video
+
 ---------------
 
 ###1. Banner 
@@ -295,6 +297,104 @@ Use following method to remove the ad
 ```
 
 ---------------
+
+
+###5. Video
+
+
+In the targeted viewController.m , add these 2 properties
+
+```objective-c
+float heightOfScreen;
+float widthOfScreen;
+```
+
+and the following method (this method will give the current screen width and height using any iOS)
+
+```objective-c
+
+void getScreenSize()
+{
+    NSString *osVersion = [[UIDevice currentDevice] systemVersion];
+    float osVERSION = [osVersion floatValue];
+    CGRect screenRect = [[UIScreen mainScreen] bounds];
+    CGFloat screenWidth = screenRect.size.width;
+    CGFloat screenHeight = screenRect.size.height;
+    if (osVERSION >= 8)
+    {
+        _heightOfScreen = screenHeight;
+        _widthOfScreen = screenWidth;
+    }
+    else
+    {
+        UIInterfaceOrientation statusBarOrientation =[UIApplication sharedApplication].statusBarOrientation;
+        if (statusBarOrientation==4||statusBarOrientation==3)
+        {
+            _heightOfScreen = screenWidth;
+            _widthOfScreen = screenHeight;
+        }
+        else if (statusBarOrientation==1||statusBarOrientation==2)
+        {
+            _heightOfScreen = screenHeight;
+            _widthOfScreen = screenWidth;
+        }
+    }
+}
+```
+
+
+1) Import the following file to your view controller
+
+```objective-c
+    #import "RTVideo.h"
+```
+
+2) In the ViewController.m Interface
+
+
+```objective-c
+
+@interface ViewController ()
+
+@end
+
+```
+
+
+Add the following property
+
+```objective-c
+
+   RTVideo *videoAd;
+```
+
+3) Add the following lines to get video ad
+
+```objective-c
+
+    [self getScreenSize];
+    self.videoAd = [[RTVideo alloc]initWithSize:RTAdVideo];
+    self.videoAd .frame = CGRectMake(0, 0, _widthOfScreen*2, _heightOfScreen*2);
+    [self.view addSubview:self.videoAd ];
+    [[[[[UIApplication sharedApplication]keyWindow]subviews]objectAtIndex:0]addSubview:self.videoAd];
+    [[[[[UIApplication sharedApplication]keyWindow]subviews]objectAtIndex:0]bringSubviewToFront:self.videoAd];
+
+    [self.videoAd  prepareAd];
+    [self.videoAd  playAd];
+    [self.videoAd  addObserver:self forKeyPath:@"frame" options:0 context:NULL];
+```
+
+4) Add this method, which will be called after closing the ad.
+
+```objective-c
+
+- (void)observeValueForKeyPath:(NSString *)keyPath ofObject:(id)object change:(NSDictionary *)change context:(void *)context
+{
+    NSLog(@"Video ad closed");
+    [self.videoAd  removeObserver:self forKeyPath:@"frame"];
+}
+```
+------------------
 
 
 ###Push Notifications
