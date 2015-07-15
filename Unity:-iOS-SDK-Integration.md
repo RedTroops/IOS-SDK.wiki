@@ -381,19 +381,31 @@ Add the following property
 
     [self.videoAd  prepareAd];
     [self.videoAd  playAd];
-    [self.videoAd  addObserver:self forKeyPath:@"frame" options:0 context:NULL];
+
+
 ```
 
-4) Add this method, which will be called after closing the ad.
+4) Add this, which will be called after closing the ad.
 
 ```objective-c
 
-- (void)observeValueForKeyPath:(NSString *)keyPath ofObject:(id)object change:(NSDictionary *)change context:(void *)context
-{
-    NSLog(@"Video ad closed");
-    [self.videoAd  removeObserver:self forKeyPath:@"frame"];
-}
+    [self.videoAd addObserveForKeyPath:@"frame" withBlock:^() {
+     
+        NSLog(@"Video ad Closed");
+        
+     }];
+
 ```
+
+5) Do not forget to add this after the ad is closed to remove the observer
+
+```objective-c
+
+    [videoAd unobserveKeyPath:@"frame"];
+
+```
+
+
 ------------------
 
 
