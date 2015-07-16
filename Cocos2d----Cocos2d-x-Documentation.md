@@ -534,7 +534,7 @@ Add the following property
 
 ```objective-c
 
-    [self getScreenSize];
+    getScreenSize();
     self.videoAd = [[RTVideo alloc]initWithSize:RTAdVideo];
     self.videoAd .frame = CGRectMake(0, 0, _widthOfScreen*2, _heightOfScreen*2);
     [self.view addSubview:self.videoAd ];
