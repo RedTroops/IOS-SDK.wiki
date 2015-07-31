@@ -2,11 +2,11 @@
 
 Follow the steps in [Unity SDK Integration](https://github.com/RedTroops/Unity-SDK) before proceeding.
 
-###Setting Up RedTroops SDK 3.2.0 In Your Project
+###Setting Up RedTroops SDK 3.2.1 In Your Project
 
 ---------------
 
-Follow the steps below to get your RedTroops SDK 3.2.0 running:
+Follow the steps below to get your RedTroops SDK 3.2.1 running:
 
 1) Download the SDK from RedTroops' website. (The SDK must be added to the exported xCode project, NOT the unity project).
 
