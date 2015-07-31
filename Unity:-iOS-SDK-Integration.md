@@ -99,14 +99,18 @@ Now if you try to build your xCode project, you will face some errors. The funct
 extern "C" {
 #endif
     
-    void GetUnityBanner();
-    void GetUnityInterstitial();
+    int checkAd(int x)
+    void  getAd(int y);
 
 #ifdef __cplusplus
 }
 #endif
 
 ```
+
+checkAd method will get int parameter a return int value.
+The parameter is for your own use, if you want to check for more than one ad type.
+The return value will return 1 if there is an ad, and 0 if there is no ad.
 
 
 and add this code to RedTroopsClass.mm
@@ -154,17 +158,48 @@ void getScreenSize ()
     
 }
 
-void GetUnityBanner()
-{
-    //add here the banner's methods listed below
-}
+```
 
-void GetUnityInterstitial()
+
+```Objective-c
+
+int checkAd(int x)
 {
-    //add here the interstitial's method listed below
+    
+    RTAdView *ad =[[RTAdView alloc]initWithSize:RTAdPopUp];
+    int check = [ad checkAdAvailability];
+    
+    if(check==1)
+    {
+        //Ad is available
+        return 1;
+    }
+    else
+    {
+        //Ad is not available
+        return 0;
+    }
+    
 }
 
 ```
+
+The above method will check if there is an Interstitial ad, and return 1 if so.
+This method applies on Interstitial, Banner, and Native Ads
+
+
+```Objective-c
+
+void getAd(int y)
+{
+    //add here the ad's method listed below
+}
+
+```
+
+getAd method will get int parameter.
+The parameter is for your own use, if you want to check for more than one ad type.
+
 
 
 ---------------
@@ -200,8 +235,6 @@ RTAdView *topBanner;
     {widthOfAd = widthOfScreen*0.5;}
     else
     {widthOfAd = 320;}
-    NSLog(@"%f",widthOfScreen);
-    NSLog(@"%f",heightOfScreen);
     float heightOfAd = widthOfAd*(75.0/320);
     float xOfAd = (widthOfScreen-widthOfAd)/2;
     float yOfAd = heightOfScreen-heightOfAd;
