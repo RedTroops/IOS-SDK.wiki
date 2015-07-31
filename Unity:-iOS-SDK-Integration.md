@@ -225,9 +225,10 @@ In RedTroopsClass.mm , add this property
 RTAdView *topBanner;
 ```
 
-2) Add the following code in the  GetUnityBanner()
+2) Add the following code in the  getAd(int y)
 
 ```objective-c
+
     getScreenSize();
 
     float widthOfAd;
@@ -258,7 +259,7 @@ In RedTroopsClass.mm , add this property
 RTAdView *bottomBanner;
 ```
 
-2) Add the following code to GetUnityBanner() 
+2) Add the following code to getAd(int y) 
 
 ```objective-c
     getScreenSize();
@@ -307,7 +308,8 @@ In RedTroopsClass.mm , add this property
 RTAdView *ad;
 ```
 
- Add the following code to GetUnityInterstitial()
+ Add the following code to getAd(int y)
+
 ```objective-c
     getScreenSize();
     ad = [[RTAdView alloc] initWithSize:RTAdPopUp];
