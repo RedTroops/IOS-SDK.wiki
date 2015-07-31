@@ -424,7 +424,7 @@ Add the following property
 
 ```objective-c
 
-    [self.videoAd addObserveForKeyPath:@"frame" withBlock:^() {
+    [videoAd addObserveForKeyPath:@"frame" withBlock:^() {
      
         NSLog(@"Video ad Closed");
         
