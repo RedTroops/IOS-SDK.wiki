@@ -242,6 +242,22 @@ RTAdView *topBanner;
 
 ```
 
+
+Ad availability could be checked before adding the ad itself
+
+Call the following function
+
+```objective-c
+   
+    topBanner = [[RTAdView alloc] initWithSize:RTAdBannerTop];
+    int check = [topBanner checkAdAvailability];
+
+```
+
+check could be 1 if there is an ad available,and 0 if not
+
+
+
 #####B. Bottom Screen Banner
 
 1) Import the following file to your view controller
@@ -279,6 +295,20 @@ RTAdView *bottomBanner;
     [bottomBanner showAd];
 
 ```
+
+Ad availability could be checked before adding the ad itself
+
+Call the following function
+
+```objective-c
+   
+    bottomBanner = [[RTAdView alloc] initWithSize:RTAdBannerBottom];
+    int check = [bottomBanner checkAdAvailability];
+
+```
+
+check could be 1 if there is an ad available,and 0 if not
+
 
 
 ######Important notes:
@@ -373,6 +403,21 @@ RTAdView *ad;
     [ad showAd];
 
 ```
+
+Ad availability could be checked before adding the ad itself
+
+Call the following function
+
+```objective-c
+   
+    ad = [[RTAdView alloc] initWithSize:RTAdPopUp];
+    int check = [ad checkAdAvailability];
+
+```
+
+check could be 1 if there is an ad available, and 0 if not.
+
+
 ---------------
 
 ###3. Native
@@ -403,6 +448,23 @@ In ObjCCalls.mm , add this property
 
 ```
 
+
+Ad availability could be checked before adding the ad itself
+
+Call the following function
+
+```objective-c
+   
+    native = [[RTAdView alloc] initWithSize:RTAdNative];
+    int check = [native checkAdAvailability];
+
+```
+
+check could be 1 if there is an ad available, and 0 if not.
+
+
+
+
 ######Third line of code means that the ad will be on position (x=100,y=400) with size (width=300, height=100). 
 
 
@@ -422,6 +484,7 @@ Note 3: Use following method to remove the ad
  [myAd removeTheAd];
 ```
 
+
 ---------------
 
 ###4. Audio
@@ -440,7 +503,8 @@ add this object
 ```objective-c
 AVPlayerItem *playerItem;
 add this to play an audio ad
-    RTAudioAd *audio = [[RTAudioAd alloc]initWithSize:RTAdAudio];
+    
+    RTAudio *audio = [[RTAudio alloc]initWithSize:RTAdAudio];
     [audio playAudioAd];
 
     [[NSNotificationCenter defaultCenter] addObserver:self
@@ -458,6 +522,19 @@ void playerItemDidReachEnd:(NSNotification *) notification {
     NSLog(@"The Ad finished");
 }
 ```
+
+Ad availability could be checked before adding the ad itself
+
+Call the following function
+
+```objective-c
+   
+    audio = [[RTAudio alloc] initWithSize:RTAdAudio];
+    int check = [audio checkAudioAvailability];
+
+```
+
+check could be 1 if there is an ad available, and 0 if not.
 
 ---------------
 
@@ -535,14 +612,13 @@ Add the following property
 ```objective-c
 
     getScreenSize();
-    self.videoAd = [[RTVideo alloc]initWithSize:RTAdVideo];
-    self.videoAd .frame = CGRectMake(0, 0, _widthOfScreen*2, _heightOfScreen*2);
-    [self.view addSubview:self.videoAd ];
-    [[[[[UIApplication sharedApplication]keyWindow]subviews]objectAtIndex:0]addSubview:self.videoAd];
-    [[[[[UIApplication sharedApplication]keyWindow]subviews]objectAtIndex:0]bringSubviewToFront:self.videoAd];
+    videoAd = [[RTVideo alloc]initWithSize:RTAdVideo];
+    videoAd .frame = CGRectMake(0, 0, _widthOfScreen*2, _heightOfScreen*2);
+    [[[[[UIApplication sharedApplication]keyWindow]subviews]objectAtIndex:0]addSubview:videoAd];
+    [[[[[UIApplication sharedApplication]keyWindow]subviews]objectAtIndex:0]bringSubviewToFront:videoAd];
 
-    [self.videoAd  prepareAd];
-    [self.videoAd  playAd];
+    [videoAd  prepareAd];
+    [videoAd  playAd];
 
 
 ```
@@ -551,7 +627,7 @@ Add the following property
 
 ```objective-c
 
-    [self.videoAd addObserveForKeyPath:@"frame" withBlock:^() {
+    [videoAd addObserveForKeyPath:@"frame" withBlock:^() {
      
         NSLog(@"Video ad Closed");
         
@@ -566,6 +642,19 @@ Add the following property
     [videoAd unobserveKeyPath:@"frame"];
 
 ```
+
+Ad availability could be checked before adding the ad itself
+
+Call the following function
+
+```objective-c
+   
+    videoAd = [[RTAudio alloc] initWithSize:RTAdVideo];
+    int check = [audio checkVideoAvailability];
+
+```
+
+check could be 1 if there is an ad available, and 0 if not.
 
 ------------------
 
