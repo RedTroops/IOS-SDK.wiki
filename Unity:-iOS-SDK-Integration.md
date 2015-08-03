@@ -165,10 +165,46 @@ void getScreenSize ()
 
 int checkAd(int x)
 {
-    
-    RTAdView *ad =[[RTAdView alloc]initWithSize:RTAdPopUp];
-    int check = [ad checkAdAvailability];
-    
+  
+    int check;
+
+    if(x==0)
+    {
+       RTAdView *ad =[[RTAdView alloc]initWithSize:RTAdBannerTop];
+       check = [ad checkAdAvailability];
+    }
+    else if(x==1)
+    {
+       RTAdView *ad =[[RTAdView alloc]initWithSize:RTAdBannerBottom];
+       check = [ad checkAdAvailability];
+    }
+    else if(x==2)
+    {
+       RTAdView *ad =[[RTAdView alloc]initWithSize:RTAdPopUp];
+       check = [ad checkAdAvailability];
+    }
+    else if(x==3)
+    {
+       RTAdView *ad =[[RTAdView alloc]initWithSize:RTAdNative];
+       check = [ad checkAdAvailability];
+    }
+    else if(x==4)
+    {
+       RTAudio *player = [[RTAudio alloc]init];
+       check = [player checkAudioAvailability];
+    }
+    else if(x==5)
+    {
+       RTVideo *ad =[[RTVideo alloc]initWithSize:RTAdVideo];
+       check = [ad checkAdAvailability];
+    }
+    else 
+    {
+      check = 0;
+    }
+
+
+
     if(check==1)
     {
         //Ad is available
@@ -192,7 +228,30 @@ This method applies on Interstitial, Banner, and Native Ads
 
 void getAd(int y)
 {
-    //add here the ad's method listed below
+    if(x==0)
+    {
+       //add TopBanner as shown below
+    }
+    else if(x==1)
+    {
+       //add BottomBanner as shown below
+    }
+    else if(x==2)
+    {
+       //add Interstitial as shown below
+    }
+    else if(x==3)
+    {
+       //add Native as shown below
+    }
+    else if(x==4)
+    {
+       //add Audio as shown below
+    }
+    else if(x==5)
+    {
+       //add Video as shown below
+    }
 }
 
 ```
