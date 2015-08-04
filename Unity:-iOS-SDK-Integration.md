@@ -196,7 +196,7 @@ int checkAd(int x)
     else if(x==5)
     {
        RTVideo *ad =[[RTVideo alloc]initWithSize:RTAdVideo];
-       check = [ad checkAdAvailability];
+       check = [ad checkVideoAvailability];
     }
     else 
     {
