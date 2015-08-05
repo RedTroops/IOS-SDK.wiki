@@ -316,11 +316,8 @@ Note 1: Banner’s size and position are fixed, changing any will result in remo
 
 Note 2: "showAd" method could be called anytime after "loadRequest" even in another method.
 
-Note 3: Hidding the adView will result in deleting it. Instead use the following method.
+Note 3: Hidding the adView is not allowed.
 
-```objective-c
- [bottomBanner removeTheAd];
-```
 
 ---------------
 
@@ -472,19 +469,7 @@ check could be 1 if there is an ad available, and 0 if not.
 
 Note 1.Native ads can be placed anywhere INSIDE the screen. Placing the ad outside the boarder of the screen will result in deleteing the ad. (This also apply after device orientation)
 
-Note 2: Hidding the adView will result in deleting it. Instead use the following method
-
-```objective-c
- [native removeTheAd];
-```
-
-Note 3: Use following method to remove the ad
-
-```objective-c
- [myAd removeTheAd];
-```
-
-
+Note 2: Hidding the adView is not allowed.
 ---------------
 
 ###4. Audio
