@@ -354,11 +354,7 @@ Note 1: Banner’s size and position are fixed, changing any will result in remo
 
 Note 2: "showAd" method could be called anytime after "loadRequest" even in another method.
 
-Note 3: Hidding the adView will result in deleting it. Instead use the following method.
-
-```objective-c
- [self.adView removeTheAd];
-```
+Note 3: Hidding the adView is not allowed.
 
 ---------------
 
