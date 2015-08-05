@@ -268,7 +268,11 @@ The parameter is for your own use, if you want to check for more than one ad typ
 
 #####2. Interstitial
 
-#####3. Video
+#####3. Native
+
+#####4. Audio
+
+#####5. Video
 
 ---------------
 
@@ -384,11 +388,31 @@ RTAdView *ad;
 Note: "showAd" could be called anytime after "loadRequest", even in another method.
 
 ---------------
-Use following method to remove the ad
+
+###3. Native 
+
+
+In RedTroopsClass.mm , add this property
 
 ```objective-c
- [myAd removeTheAd];
+RTAdView *nativeAd;
 ```
+
+ Add the following code to getAd(int y)
+
+```objective-c
+    getScreenSize();
+    nativeAd = [[RTAdView alloc] initWithSize:RTAdNative];
+    nativeAd.frame = CGRectMake(0,0,widthOfScreen,heightOfScreen);
+    [[[[[UIApplication sharedApplication] keyWindow] subviews] objectAtIndex:0] addSubview: nativeAd];
+    [[[[[UIApplication sharedApplication] keyWindow] subviews] objectAtIndex:0] bringSubviewToFront: nativeAd];
+    [nativeAd prepareAd];
+    [nativeAd loadRequest];  
+    [nativeAd showAd];
+
+```
+
+Note: "showAd" could be called anytime after "loadRequest", even in another method.
 
 ---------------
 
