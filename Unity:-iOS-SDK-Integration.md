@@ -403,7 +403,7 @@ RTAdView *nativeAd;
 ```objective-c
     getScreenSize();
     nativeAd = [[RTAdView alloc] initWithSize:RTAdNative];
-    nativeAd.frame = CGRectMake(0,0,widthOfScreen,heightOfScreen);
+    nativeAd.frame = CGRectMake(100,100,200,200);
     [[[[[UIApplication sharedApplication] keyWindow] subviews] objectAtIndex:0] addSubview: nativeAd];
     [[[[[UIApplication sharedApplication] keyWindow] subviews] objectAtIndex:0] bringSubviewToFront: nativeAd];
     [nativeAd prepareAd];
